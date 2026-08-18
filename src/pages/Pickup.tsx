@@ -87,11 +87,30 @@ export const Pickup: React.FC = () => {
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
+
+      // Format WhatsApp message
+      const waPhone = '919133659999';
+      const waMessage = 
+        `*New UCO Pickup Request - PVS Bio Oils*\n\n` +
+        `*Business Name:* ${formData.businessName}\n` +
+        `*Contact Person:* ${formData.contactPerson}\n` +
+        `*Phone:* ${formData.phone}\n` +
+        `*Email:* ${formData.email}\n` +
+        `*Type:* ${formData.businessType}\n` +
+        `*Est. Quantity:* ${formData.quantity}\n` +
+        `*Address:* ${formData.address}\n` +
+        `*Preferred Date:* ${formData.preferredDate}\n` +
+        (formData.message ? `*Notes:* ${formData.message}` : '');
+      
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMessage)}`;
+      window.open(waUrl, '_blank');
+
       setToast({
         isOpen: true,
-        message: 'Your pickup request has been received. Our logistics team will call you to confirm.',
+        message: 'Pickup request generated. Redirecting to WhatsApp...',
         type: 'success',
       });
+
       // Clear form
       setFormData({
         businessName: '',
@@ -104,7 +123,7 @@ export const Pickup: React.FC = () => {
         preferredDate: '',
         message: '',
       });
-    }, 1500);
+    }, 1200);
   };
 
   return (

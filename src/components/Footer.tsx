@@ -133,8 +133,8 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="text-gold-primary shrink-0" size={18} />
-                <a href="tel:[ADD PHONE]" className="hover:text-gold-bright transition-colors">
-                  [ADD PHONE]
+                <a href="tel:+919133659999" className="hover:text-gold-bright transition-colors">
+                  +91 91336 59999
                 </a>
               </li>
               <li className="flex items-center gap-3">

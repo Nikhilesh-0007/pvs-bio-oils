@@ -88,11 +88,30 @@ export const Contact: React.FC = () => {
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
+
+      // Format WhatsApp message
+      const waPhone = '919133659999';
+      const waMessage = 
+        `*New UCO Pickup Request - PVS Bio Oils*\n\n` +
+        `*Business Name:* ${formData.businessName}\n` +
+        `*Contact Person:* ${formData.contactPerson}\n` +
+        `*Phone:* ${formData.phone}\n` +
+        `*Email:* ${formData.email}\n` +
+        `*Type:* ${formData.businessType}\n` +
+        `*Est. Quantity:* ${formData.quantity}\n` +
+        `*Address:* ${formData.address}\n` +
+        `*Preferred Date:* ${formData.preferredDate}\n` +
+        (formData.message ? `*Notes:* ${formData.message}` : '');
+      
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMessage)}`;
+      window.open(waUrl, '_blank');
+
       setToast({
         isOpen: true,
-        message: 'Pickup request submitted successfully! We will contact you soon.',
+        message: 'Pickup request generated. Redirecting to WhatsApp...',
         type: 'success',
       });
+
       // Clear form
       setFormData({
         businessName: '',
@@ -105,7 +124,7 @@ export const Contact: React.FC = () => {
         preferredDate: '',
         message: '',
       });
-    }, 1500);
+    }, 1200);
   };
 
   return (
@@ -166,8 +185,8 @@ export const Contact: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-xs uppercase font-heading font-bold text-navy-primary">Call Logistics</p>
-                      <a href="tel:[ADD PHONE]" className="text-xs text-text-slate hover:text-gold-primary transition-colors block mt-0.5">
-                        [ADD PHONE]
+                      <a href="tel:+919133659999" className="text-xs text-text-slate hover:text-gold-primary transition-colors block mt-0.5">
+                        +91 91336 59999
                       </a>
                     </div>
                   </div>
