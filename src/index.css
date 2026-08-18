@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy-primary: #011536;
+  --color-navy-darkest: #001331;
+  --color-navy-surface: #061C42;
+  --color-gold-primary: #D09A24;
+  --color-gold-bright: #E7B83F;
+  --color-gold-light: #F3D27A;
+  --color-bg-premium: #F7F8FA;
+  --color-text-charcoal: #111827;
+  --color-text-slate: #64748B;
+  --color-border-soft: #E5E7EB;
+
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-premium);
+    color: var(--color-text-charcoal);
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-navy-primary);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #011536;
+}
+::-webkit-scrollbar-thumb {
+  background: #D09A24;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E7B83F;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: rgba(6, 28, 66, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
