@@ -31,12 +31,67 @@ export const Contact: React.FC = () => {
     type: 'success',
   });
 
+  const getStateFromPinCode = (pinCode: string): string => {
+    const cleanPin = pinCode.trim();
+    if (cleanPin.length < 2) return '';
+    const prefix2 = cleanPin.substring(0, 2);
+    const prefixVal = parseInt(prefix2, 10);
+    
+    if (prefixVal === 11) return 'Delhi';
+    if (prefixVal >= 12 && prefixVal <= 13) return 'Haryana';
+    if (prefixVal >= 14 && prefixVal <= 15) return 'Punjab';
+    if (prefixVal === 16) return 'Haryana / Punjab';
+    if (prefixVal === 17) return 'Himachal Pradesh';
+    if (prefixVal >= 18 && prefixVal <= 19) return 'Jammu & Kashmir';
+    if (prefixVal >= 20 && prefixVal <= 23) return 'Uttar Pradesh';
+    if (prefixVal >= 24 && prefixVal <= 26) return 'Uttarakhand';
+    if (prefixVal >= 27 && prefixVal <= 28) return 'Uttar Pradesh';
+    if (prefixVal >= 30 && prefixVal <= 34) return 'Rajasthan';
+    if (prefixVal >= 36 && prefixVal <= 39) return 'Gujarat';
+    if (prefixVal >= 40 && prefixVal <= 44) return 'Maharashtra';
+    if (prefixVal >= 45 && prefixVal <= 48) return 'Madhya Pradesh';
+    if (prefixVal === 49) return 'Chhattisgarh';
+    if (prefixVal === 50) return 'Telangana';
+    if (prefixVal >= 51 && prefixVal <= 53) return 'Andhra Pradesh';
+    if (prefixVal >= 56 && prefixVal <= 59) return 'Karnataka';
+    if (prefixVal >= 60 && prefixVal <= 64) return 'Tamil Nadu';
+    if (prefixVal >= 67 && prefixVal <= 69) return 'Kerala';
+    if (prefixVal >= 70 && prefixVal <= 74) return 'West Bengal';
+    if (prefixVal >= 75 && prefixVal <= 77) return 'Odisha';
+    if (prefixVal === 78) return 'Assam';
+    if (prefixVal === 79) return 'North East';
+    if (prefixVal >= 80 && prefixVal <= 85) {
+      if (prefixVal >= 81 && prefixVal <= 83) return 'Jharkhand';
+      return 'Bihar';
+    }
+    return '';
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [name]: value,
+      };
+
+      if (name === 'pinCode') {
+        const detectedState = getStateFromPinCode(value);
+        if (detectedState) {
+          updated.state = detectedState;
+          if (errors.state) {
+            setErrors((err) => {
+              const next = { ...err };
+              delete next.state;
+              return next;
+            });
+          }
+        }
+      }
+
+      return updated;
+    });
+
     // Clear error
     if (errors[name]) {
       setErrors((prev) => {
@@ -409,22 +464,8 @@ export const Contact: React.FC = () => {
                     <FormError message={errors.address} />
                   </div>
 
-                  {/* State and PIN Code Grid */}
+                  {/* PIN Code and State Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* State */}
-                    <div className="flex flex-col space-y-1">
-                      <Label htmlFor="state">State</Label>
-                      <Input
-                        id="state"
-                        name="state"
-                        placeholder="e.g. Andhra Pradesh"
-                        value={formData.state}
-                        onChange={handleInputChange}
-                        error={!!errors.state}
-                      />
-                      <FormError message={errors.state} />
-                    </div>
-
                     {/* PIN Code */}
                     <div className="flex flex-col space-y-1">
                       <Label htmlFor="pinCode">PIN Code</Label>
@@ -437,6 +478,20 @@ export const Contact: React.FC = () => {
                         error={!!errors.pinCode}
                       />
                       <FormError message={errors.pinCode} />
+                    </div>
+
+                    {/* State */}
+                    <div className="flex flex-col space-y-1">
+                      <Label htmlFor="state">State</Label>
+                      <Input
+                        id="state"
+                        name="state"
+                        placeholder="e.g. Andhra Pradesh"
+                        value={formData.state}
+                        onChange={handleInputChange}
+                        error={!!errors.state}
+                      />
+                      <FormError message={errors.state} />
                     </div>
                   </div>
 
