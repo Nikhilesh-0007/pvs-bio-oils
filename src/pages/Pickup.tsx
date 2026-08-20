@@ -89,7 +89,7 @@ export const Pickup: React.FC = () => {
       setIsSubmitting(false);
 
       // Format WhatsApp message
-      const waPhone = '919133659999';
+      const waPhone = '919985174848';
       const waMessage = 
         `*New UCO Pickup Request - PVS Bio Oils*\n\n` +
         `*Business Name:* ${formData.businessName}\n` +

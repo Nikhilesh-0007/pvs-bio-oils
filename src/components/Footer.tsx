@@ -45,36 +45,24 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="[ADD LINK]"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-navy-surface border border-white/5 flex items-center justify-center text-slate-400 hover:text-gold-bright hover:border-gold-bright transition-all"
-                aria-label="Facebook"
-              >
-                <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
-                </svg>
-              </a>
-              <a
-                href="[ADD LINK]"
+                href="https://www.instagram.com/pvs_bio_oils?igsi=ZnJlYTczdTF0ajhm"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg bg-navy-surface border border-white/5 flex items-center justify-center text-slate-400 hover:text-gold-bright hover:border-gold-bright transition-all"
                 aria-label="Instagram"
               >
-                <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fillRule="evenodd" d="M12.315 2c2.43 0 2.784.008 3.885.058 1.085.048 1.73.227 2.124.381.52.203.947.518 1.348.919.401.401.716.828.919 1.348.154.393.333 1.039.381 2.124.05 1.101.058 1.455.058 3.885 0 2.43-.008 2.784-.058 3.885-.048 1.085-.227 1.73-.381 2.124a3.86 3.86 0 01-.919 1.348 3.86 3.86 0 01-1.348.919c-.393.154-1.039.333-2.124.381-1.101.05-1.455.058-3.885.058-2.43 0-2.784-.008-3.885-.058-1.085-.048-1.73-.227-2.124-.381a3.86 3.86 0 01-1.348-.919 3.86 3.86 0 01-.919-1.348c-.154-.393-.333-1.039-.381-2.124-.05-1.101-.058-1.455-.058-3.885 0-2.43.008-2.784.058-3.885.048-1.085.227-1.73.381-2.124.203-.52.518-.947.919-1.348.401-.401.828-.716 1.348-.919.393-.154 1.039-.333 2.124-.381 1.101-.05 1.455-.058 3.885-.058zm0 1.902c-2.39 0-2.673.008-3.616.052-.871.04-1.342.185-1.657.307-.417.162-.714.356-.1.03.73-.102 1.096-.102 1.348.163.417.162.714.356.919.73.122.315.267.786.307 1.657.044.943.052 1.226.052 3.616s-.008 2.673-.052 3.616c-.04.871-.185 1.342-.307 1.657-.162.417-.356.714-.73.919-.315.122-.786.267-1.657.307-.943.044-1.226.052-3.616.052s-2.673-.008-3.616-.052c-.871-.04-1.342-.185-1.657-.307a2.008 2.008 0 01-.919-.73 2.008 2.008 0 01-.307-1.657c-.044-.943-.052-1.226-.052-3.616s.008-2.673.052-3.616c.04-.871.185-1.342.307-1.657.162-.417.356-.714.73-.919.315-.122.786-.267 1.657-.307.943-.044 1.226-.052 3.616-.052zm0 2.946a5.152 5.152 0 100 10.304 5.152 5.152 0 000-10.304zm0 8.402a3.25 3.25 0 110-6.5 3.25 3.25 0 010 6.5zm5.793-9.529a1.208 1.208 0 11-2.417 0 1.208 1.208 0 012.417 0z" clipRule="evenodd" />
-                </svg>
-              </a>
-              <a
-                href="[ADD LINK]"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-navy-surface border border-white/5 flex items-center justify-center text-slate-400 hover:text-gold-bright hover:border-gold-bright transition-all"
-                aria-label="LinkedIn"
-              >
-                <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
+                <svg 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  className="w-[18px] h-[18px]"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
               </a>
             </div>
@@ -133,8 +121,8 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="text-gold-primary shrink-0" size={18} />
-                <a href="tel:+919133659999" className="hover:text-gold-bright transition-colors">
-                  +91 91336 59999
+                <a href="tel:+919985174848" className="hover:text-gold-bright transition-colors">
+                  +91 99851 74848
                 </a>
               </li>
               <li className="flex items-center gap-3">

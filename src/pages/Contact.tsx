@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, CalendarCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, CalendarCheck, Info } from 'lucide-react';
 import Button from '../components/UI/Button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/UI/Card';
 import { Label, Input, Textarea, Select, FormError } from '../components/UI/Form';
@@ -15,6 +15,8 @@ export const Contact: React.FC = () => {
     businessType: '',
     quantity: '',
     address: '',
+    state: '',
+    pinCode: '',
     preferredDate: '',
     message: '',
   });
@@ -66,6 +68,12 @@ export const Contact: React.FC = () => {
     if (!formData.businessType) newErrors.businessType = 'Please select a business type';
     if (!formData.quantity.trim()) newErrors.quantity = 'Estimated quantity is required';
     if (!formData.address.trim()) newErrors.address = 'Pickup address is required';
+    if (!formData.state.trim()) newErrors.state = 'State is required';
+    if (!formData.pinCode.trim()) {
+      newErrors.pinCode = 'PIN code is required';
+    } else if (!/^[1-9][0-9]{5}$/.test(formData.pinCode.trim())) {
+      newErrors.pinCode = 'Please enter a valid 6-digit PIN code';
+    }
     if (!formData.preferredDate) newErrors.preferredDate = 'Please pick a preferred date';
 
     setErrors(newErrors);
@@ -90,7 +98,7 @@ export const Contact: React.FC = () => {
       setIsSubmitting(false);
 
       // Format WhatsApp message
-      const waPhone = '919133659999';
+      const waPhone = '919985174848';
       const waMessage = 
         `*New UCO Pickup Request - PVS Bio Oils*\n\n` +
         `*Business Name:* ${formData.businessName}\n` +
@@ -100,6 +108,8 @@ export const Contact: React.FC = () => {
         `*Type:* ${formData.businessType}\n` +
         `*Est. Quantity:* ${formData.quantity}\n` +
         `*Address:* ${formData.address}\n` +
+        `*State:* ${formData.state}\n` +
+        `*PIN Code:* ${formData.pinCode}\n` +
         `*Preferred Date:* ${formData.preferredDate}\n` +
         (formData.message ? `*Notes:* ${formData.message}` : '');
       
@@ -121,6 +131,8 @@ export const Contact: React.FC = () => {
         businessType: '',
         quantity: '',
         address: '',
+        state: '',
+        pinCode: '',
         preferredDate: '',
         message: '',
       });
@@ -160,45 +172,51 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-5 space-y-8">
             
             {/* Contact Details Card */}
-            <Card className="bg-white border border-border-soft">
-              <CardContent className="p-8 space-y-6">
-                <h3 className="font-heading font-bold text-lg text-navy-primary mb-4 border-b border-border-soft/60 pb-3">
-                  Contact Information
-                </h3>
+            <Card className="bg-white border border-border-soft shadow-lg">
+              <CardHeader>
+                <div className="flex items-center gap-2 mb-1">
+                  <Info className="text-gold-primary" size={20} />
+                  <CardTitle className="text-xl">Contact Information</CardTitle>
+                </div>
+                <CardDescription className="text-xs">
+                  Direct channels to our dispatch hub, logistics desk, and customer support.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="p-8 pt-0 space-y-6">
                 
                 <div className="space-y-4">
                   {/* Address */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-navy-primary/5 text-gold-primary flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold-primary/10 text-gold-primary flex items-center justify-center shrink-0">
                       <MapPin size={20} />
                     </div>
                     <div>
-                      <p className="text-xs uppercase font-heading font-bold text-navy-primary">Hub Address</p>
-                      <p className="text-xs text-text-slate mt-0.5">East Godavari, Andhra Pradesh, India</p>
+                      <p className="text-[11px] uppercase tracking-wider font-heading font-extrabold text-slate-500">Hub Address</p>
+                      <p className="text-sm font-bold text-navy-primary mt-0.5">East Godavari, Andhra Pradesh, India</p>
                     </div>
                   </div>
 
                   {/* Phone */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-navy-primary/5 text-gold-primary flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold-primary/10 text-gold-primary flex items-center justify-center shrink-0">
                       <Phone size={20} />
                     </div>
                     <div>
-                      <p className="text-xs uppercase font-heading font-bold text-navy-primary">Call Logistics</p>
-                      <a href="tel:+919133659999" className="text-xs text-text-slate hover:text-gold-primary transition-colors block mt-0.5">
-                        +91 91336 59999
+                      <p className="text-[11px] uppercase tracking-wider font-heading font-extrabold text-slate-500">Call Logistics</p>
+                      <a href="tel:+919985174848" className="text-sm font-bold text-navy-primary hover:text-gold-primary transition-colors block mt-0.5">
+                        +91 99851 74848
                       </a>
                     </div>
                   </div>
 
                   {/* Email */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-navy-primary/5 text-gold-primary flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold-primary/10 text-gold-primary flex items-center justify-center shrink-0">
                       <Mail size={20} />
                     </div>
                     <div>
-                      <p className="text-xs uppercase font-heading font-bold text-navy-primary">Email Support</p>
-                      <a href="mailto:[ADD EMAIL]" className="text-xs text-text-slate hover:text-gold-primary transition-colors block mt-0.5">
+                      <p className="text-[11px] uppercase tracking-wider font-heading font-extrabold text-slate-500">Email Support</p>
+                      <a href="mailto:[ADD EMAIL]" className="text-sm font-bold text-navy-primary hover:text-gold-primary transition-colors block mt-0.5">
                         [ADD EMAIL]
                       </a>
                     </div>
@@ -209,19 +227,25 @@ export const Contact: React.FC = () => {
                 <div className="pt-4 border-t border-border-soft/60">
                   <p className="text-xs uppercase font-heading font-bold text-navy-primary mb-3">Connect With Us</p>
                   <div className="flex items-center gap-3">
-                    <a href="[ADD LINK]" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-bg-premium border border-border-soft flex items-center justify-center text-text-slate hover:text-gold-primary hover:border-gold-primary transition-all" aria-label="Facebook">
-                      <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
-                      </svg>
-                    </a>
-                    <a href="[ADD LINK]" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-bg-premium border border-border-soft flex items-center justify-center text-text-slate hover:text-gold-primary hover:border-gold-primary transition-all" aria-label="Instagram">
-                      <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fillRule="evenodd" d="M12.315 2c2.43 0 2.784.008 3.885.058 1.085.048 1.73.227 2.124.381.52.203.947.518 1.348.919.401.401.716.828.919 1.348.154.393.333 1.039.381 2.124.05 1.101.058 1.455.058 3.885 0 2.43-.008 2.784-.058 3.885-.048 1.085-.227 1.73-.381 2.124a3.86 3.86 0 01-.919 1.348 3.86 3.86 0 01-1.348.919c-.393.154-1.039.333-2.124.381-1.101.05-1.455.058-3.885.058-2.43 0-2.784-.008-3.885-.058-1.085-.048-1.73-.227-2.124-.381a3.86 3.86 0 01-1.348-.919 3.86 3.86 0 01-.919-1.348c-.154-.393-.333-1.039-.381-2.124-.05-1.101-.058-1.455-.058-3.885 0-2.43.008-2.784.058-3.885.048-1.085.227-1.73.381-2.124.203-.52.518-.947.919-1.348.401-.401.828-.716 1.348-.919.393-.154 1.039-.333 2.124-.381 1.101-.05 1.455-.058 3.885-.058zm0 1.902c-2.39 0-2.673.008-3.616.052-.871.04-1.342.185-1.657.307-.417.162-.714.356-.1.03.73-.102 1.096-.102 1.348.163.417.162.714.356.919.73.122.315.267.786.307 1.657.044.943.052 1.226.052 3.616s-.008 2.673-.052 3.616c-.04.871-.185 1.342-.307 1.657-.162.417-.356.714-.73.919-.315.122-.786.267-1.657.307-.943.044-1.226.052-3.616.052s-2.673-.008-3.616-.052c-.871-.04-1.342-.185-1.657-.307a2.008 2.008 0 01-.919-.73 2.008 2.008 0 01-.307-1.657c-.044-.943-.052-1.226-.052-3.616s.008-2.673.052-3.616c.04-.871.185-1.342.307-1.657.162-.417.356-.714.73-.919.315-.122.786-.267 1.657-.307.943-.044 1.226-.052 3.616-.052zm0 2.946a5.152 5.152 0 100 10.304 5.152 5.152 0 000-10.304zm0 8.402a3.25 3.25 0 110-6.5 3.25 3.25 0 010 6.5zm5.793-9.529a1.208 1.208 0 11-2.417 0 1.208 1.208 0 012.417 0z" clipRule="evenodd" />
-                      </svg>
-                    </a>
-                    <a href="[ADD LINK]" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-bg-premium border border-border-soft flex items-center justify-center text-text-slate hover:text-gold-primary hover:border-gold-primary transition-all" aria-label="LinkedIn">
-                      <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
+                    <a 
+                      href="https://www.instagram.com/pvs_bio_oils?igsi=ZnJlYTczdTF0ajhm" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="w-9 h-9 rounded-lg bg-bg-premium border border-border-soft flex items-center justify-center text-text-slate hover:text-gold-primary hover:border-gold-primary transition-all" 
+                      aria-label="Instagram"
+                    >
+                      <svg 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round" 
+                        className="w-[18px] h-[18px]"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                       </svg>
                     </a>
                   </div>
@@ -230,31 +254,29 @@ export const Contact: React.FC = () => {
             </Card>
 
             {/* Business Hours Card */}
-            <Card className="bg-navy-primary text-white border border-white/5">
-              <CardContent className="p-8 space-y-6">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 bg-gold-primary/10 rounded-lg text-gold-primary">
-                    <Clock size={20} />
-                  </div>
-                  <h3 className="font-heading font-bold text-lg text-white">Business Hours</h3>
+            <div className="rounded-xl border border-white/5 bg-navy-primary text-white shadow-sm transition-all duration-300 hover:shadow-md p-8 space-y-6">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-gold-primary/10 rounded-lg text-gold-primary">
+                  <Clock size={20} />
                 </div>
-                
-                <div className="space-y-3 text-xs leading-relaxed text-slate-300">
-                  <div className="flex justify-between border-b border-white/5 pb-2">
-                    <span>Dispatch & Processing Hub</span>
-                    <span className="font-semibold text-white">Mon–Fri 09:30 AM–06:30 PM</span>
-                  </div>
-                  <div className="flex justify-between border-b border-white/5 pb-2">
-                    <span>Scheduled Restaurant Pickups</span>
-                    <span className="font-semibold text-white">Sat 09:30 AM–04:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Sunday</span>
-                    <span className="text-red-400 font-semibold uppercase">Closed</span>
-                  </div>
+                <h3 className="font-heading font-bold text-lg text-white">Business Hours</h3>
+              </div>
+              
+              <div className="space-y-3 text-sm leading-relaxed text-slate-300">
+                <div className="flex justify-between items-center border-b border-white/5 pb-2">
+                  <span>Monday to Friday</span>
+                  <span className="font-semibold text-white text-right ml-4">9:00 AM–7:00 PM</span>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="flex justify-between items-center border-b border-white/5 pb-2">
+                  <span>Saturday</span>
+                  <span className="font-semibold text-white text-right ml-4">09:30 AM–04:00 PM</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>Sunday</span>
+                  <span className="text-red-400 font-semibold uppercase text-right ml-4">Closed (Emergency/On-Call Customer Support Only)</span>
+                </div>
+              </div>
+            </div>
 
           </div>
 
@@ -385,6 +407,37 @@ export const Contact: React.FC = () => {
                       error={!!errors.address}
                     />
                     <FormError message={errors.address} />
+                  </div>
+
+                  {/* State and PIN Code Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* State */}
+                    <div className="flex flex-col space-y-1">
+                      <Label htmlFor="state">State</Label>
+                      <Input
+                        id="state"
+                        name="state"
+                        placeholder="e.g. Andhra Pradesh"
+                        value={formData.state}
+                        onChange={handleInputChange}
+                        error={!!errors.state}
+                      />
+                      <FormError message={errors.state} />
+                    </div>
+
+                    {/* PIN Code */}
+                    <div className="flex flex-col space-y-1">
+                      <Label htmlFor="pinCode">PIN Code</Label>
+                      <Input
+                        id="pinCode"
+                        name="pinCode"
+                        placeholder="e.g. 533001"
+                        value={formData.pinCode}
+                        onChange={handleInputChange}
+                        error={!!errors.pinCode}
+                      />
+                      <FormError message={errors.pinCode} />
+                    </div>
                   </div>
 
                   {/* Preferred Pickup Date */}
