@@ -156,7 +156,7 @@ export const HowItWorks: React.FC = () => {
 
         {/* CTA section */}
         <div className="mt-20 text-center">
-          <Link to="/pickup">
+          <Link to="/contact">
             <Button variant="primary" size="lg" className="inline-flex items-center gap-2">
               <span>Ready? Schedule a Pickup</span>
               <ArrowRight size={18} />

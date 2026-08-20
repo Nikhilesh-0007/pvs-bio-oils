@@ -111,7 +111,7 @@ export const Home: React.FC = () => {
                 variants={fadeInUp}
                 className="flex flex-col sm:flex-row gap-4 pt-4"
               >
-                <Link to="/pickup">
+                <Link to="/contact">
                   <Button variant="primary" size="lg" className="w-full sm:w-auto justify-center">
                     Schedule a Free Pickup
                   </Button>
@@ -406,7 +406,7 @@ export const Home: React.FC = () => {
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full lg:w-auto">
-              <Link to="/pickup" className="w-full sm:w-auto">
+              <Link to="/contact" className="w-full sm:w-auto">
                 <Button variant="navy" size="lg" className="w-full justify-center">
                   Schedule a Free Pickup
                 </Button>

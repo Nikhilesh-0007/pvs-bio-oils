@@ -12,7 +12,7 @@ export const Services: React.FC = () => {
       desc: 'No-cost, scheduled logistics tailored to your commercial kitchen. We handle the pickup process from start to finish, ensuring clean and efficient removal without disrupting your operations.',
       icon: <Truck size={28} />,
       cta: 'Schedule Pickup',
-      link: '/pickup',
+      link: '/contact',
     },
     {
       id: 2,
@@ -101,7 +101,7 @@ export const Services: React.FC = () => {
               We arrange daily, weekly, or custom pickup slots for large commercial kitchens, cloud kitchen groups, and hotels based on volume requirements.
             </p>
           </div>
-          <Link to="/pickup" className="w-full md:w-auto shrink-0">
+          <Link to="/contact" className="w-full md:w-auto shrink-0">
             <Button variant="primary" size="md" className="w-full md:w-auto flex items-center justify-center gap-2">
               <Calendar size={16} />
               Book Free Call

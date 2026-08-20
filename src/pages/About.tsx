@@ -113,7 +113,7 @@ export const About: React.FC = () => {
 
         {/* CTA banner */}
         <div className="mt-16 text-center">
-          <Link to="/pickup">
+          <Link to="/contact">
             <Button variant="primary" size="lg" className="inline-flex items-center gap-2">
               <Calendar size={18} />
               Schedule a Free UCO Pickup

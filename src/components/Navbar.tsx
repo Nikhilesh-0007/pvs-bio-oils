@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
 
             {/* Schedule Pickup CTA (Desktop) */}
             <div className="hidden lg:flex items-center">
-              <Link to="/pickup">
+              <Link to="/contact">
                 <Button variant="primary" size="md" className="flex items-center gap-2">
                   <Calendar size={16} />
                   Schedule a Pickup
@@ -90,7 +90,7 @@ export const Navbar: React.FC = () => {
 
             {/* Mobile Controls */}
             <div className="flex lg:hidden items-center gap-3">
-              <Link to="/pickup" className="xs:inline-block">
+              <Link to="/contact" className="xs:inline-block">
                 <Button variant="primary" size="sm" className="flex items-center gap-1 px-3 py-2 text-xs">
                   <Calendar size={14} />
                   <span>Pickup</span>
@@ -176,7 +176,7 @@ export const Navbar: React.FC = () => {
 
               {/* Drawer Bottom CTA */}
               <div className="border-t border-white/10 pt-6">
-                <Link to="/pickup" onClick={() => setIsOpen(false)}>
+                <Link to="/contact" onClick={() => setIsOpen(false)}>
                   <Button variant="primary" size="lg" className="w-full justify-center flex items-center gap-2">
                     <Calendar size={18} />
                     Schedule a Free Pickup

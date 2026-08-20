@@ -271,8 +271,8 @@ export const Contact: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-[11px] uppercase tracking-wider font-heading font-extrabold text-slate-500">Email Support</p>
-                      <a href="mailto:[ADD EMAIL]" className="text-sm font-bold text-navy-primary hover:text-gold-primary transition-colors block mt-0.5">
-                        [ADD EMAIL]
+                      <a href="mailto:contact@pvsbiooils.in" className="text-sm font-bold text-navy-primary hover:text-gold-primary transition-colors block mt-0.5">
+                        contact@pvsbiooils.in
                       </a>
                     </div>
                   </div>

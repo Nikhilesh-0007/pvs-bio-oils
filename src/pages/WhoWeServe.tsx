@@ -105,7 +105,7 @@ export const WhoWeServe: React.FC = () => {
               Book a scheduled UCO volume check and get immediate drum setups for your kitchen.
             </p>
           </div>
-          <Link to="/pickup" className="w-full md:w-auto shrink-0">
+          <Link to="/contact" className="w-full md:w-auto shrink-0">
             <Button variant="primary" size="md" className="w-full md:w-auto flex items-center justify-center gap-2">
               <Calendar size={16} />
               Schedule a Pickup

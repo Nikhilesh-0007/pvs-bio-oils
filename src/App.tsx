@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -11,7 +11,6 @@ import HowItWorks from './pages/HowItWorks';
 import WhoWeServe from './pages/WhoWeServe';
 import Compliance from './pages/Compliance';
 import Contact from './pages/Contact';
-import Pickup from './pages/Pickup';
 
 // Scroll to top on page change
 const ScrollToTop: React.FC = () => {
@@ -41,7 +40,7 @@ export const App: React.FC = () => {
             <Route path="/who-we-serve" element={<WhoWeServe />} />
             <Route path="/compliance" element={<Compliance />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/pickup" element={<Pickup />} />
+            <Route path="/pickup" element={<Navigate to="/contact" replace />} />
             {/* Catch-all fallback */}
             <Route path="*" element={<Home />} />
           </Routes>
