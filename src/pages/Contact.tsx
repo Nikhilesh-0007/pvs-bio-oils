@@ -319,12 +319,8 @@ export const Contact: React.FC = () => {
               
               <div className="space-y-3 text-sm leading-relaxed text-slate-300">
                 <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span>Monday to Friday</span>
+                  <span>Monday to Saturday</span>
                   <span className="font-semibold text-white text-right ml-4">9:00 AM–7:00 PM</span>
-                </div>
-                <div className="flex justify-between items-center border-b border-white/5 pb-2">
-                  <span>Saturday</span>
-                  <span className="font-semibold text-white text-right ml-4">09:30 AM–04:00 PM</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Sunday</span>
